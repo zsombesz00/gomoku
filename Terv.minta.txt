@@ -1,0 +1,37 @@
+GOMOKU PROJEKT – TERVEZÉSI MINTA
+
+A projekt az MVC (Model–View–Controller) architektúrát követi, kiegészítve egy Service Layer réteggel.
+
+MODEL RÉTEG (hu.university.gomoku.model)
+
+Board: a tábla állapotát tárolja (char[][] grid), mezők lekérdezése és módosítása.
+
+Player: játékos neve és jele (X vagy O).
+
+Move: egy lépés adatai (sor, oszlop, játékos).
+
+Cell: egy mező adatai (sor, oszlop, érték).
+
+SERVICE RÉTEG (hu.university.gomoku.service)
+
+GameService: a játék logikája (emberi lépés, gépi lépés, győztes ellenőrzése).
+
+ScoreService: high score adatbázis kezelése (H2 DB), győzelmek mentése és lekérdezése.
+
+INFRASTRUKTÚRA
+
+FileHandler: játékállás mentése és betöltése fájlból.
+
+VIEW / CONTROLLER
+
+Main: a program belépési pontja. Felhasználói interakció, játék indítása, lépések bekérése, eredmény kiírása.
+
+ALKALMAZOTT TERVEZÉSI MINTÁK
+
+MVC: Model (Board, Player, Move), View (Main), Controller (GameService).
+
+Service Layer: külön réteg az üzleti logikának és adatbázis-kezelésnek.
+
+DAO-szerű megoldás: ScoreService adatbázis műveletekhez.
+
+Separation of Concerns: minden osztály csak a saját feladatát végzi.
